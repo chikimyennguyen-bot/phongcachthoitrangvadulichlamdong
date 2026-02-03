@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập Thiết kế Web</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e6f0ff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* KHUNG CHÍNH */
+        .container {
+            width: 900px;
+            margin: auto;
+            background-color: #ffffff;
+            border: 3px solid #0066cc;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #004999;
+        }
+
+        h2 {
+            color: #0066cc;
+        }
+
+        nav {
+            background-color: #0066cc;
+            padding: 10px;
+            text-align: center;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        .section {
+            border: 2px solid #0066cc;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+        }
+
+        /* ẢNH GIẢ */
+        .image-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .fake-image {
+            width: 32%;
+            height: 150px;
+            background-color: #cce0ff;
+            border: 2px solid #0066cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #003366;
+        }
+
+        form {
+            background-color: #e6f0ff;
+            padding: 15px;
+            border: 2px solid #0066cc;
+            border-radius: 6px;
+        }
+
+        input, textarea {
+            width: 100%;
+            margin: 8px 0;
+            padding: 8px;
+            border: 1px solid #0066cc;
+        }
+
+        button {
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Phong Cách Thời Trang & Du Lịch Lâm Đồng</h1>
+
+    <nav>
+        <a href="#">Thời trang</a>
+        <a href="#">Du lịch</a>
+        <a href="#">Góp ý</a>
+    </nav>
+
+    <div class="section">
+        <h2>Phong cách thời trang</h2>
+        <p>Giới trẻ hiện nay yêu thích phong cách năng động và cá tính.</p>
+
+        <div class="image-row">
+		<img src="./images/nhattu.jpg" alt="Ảnh 1">
+		<img src="./images/tamthaitu.jpg" alt="Ảnh 2">
+		<img src="./images/tamthaitu2.jpg" alt="Ảnh 3">
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Du lịch Lâm Đồng</h2>
+        <p>Lâm Đồng nổi tiếng với khí hậu mát mẻ và nhiều cảnh đẹp.</p>
+
+		<div class="image-row">
+			<img src="./images/dalatt.jpg" alt="Đà Lạt">
+			<img src="./images/nuilangbiang.jpg" alt="Langbiang">
+`		</div>
+	
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Biểu mẫu góp ý</h2>
+
+        <form onsubmit="return checkForm()">
+            <input type="text" id="name" placeholder="Họ tên">
+            <input type="email" id="email" placeholder="Email">
+            <textarea placeholder="Nội dung"></textarea>
+            <button type="submit">Gửi</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    function checkForm() {
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+
+        if (name === "" || email === "") {
+            alert("Vui lòng nhập đầy đủ thông tin!");
+            return false;
+        }
+        alert("Gửi thành công!");
+        return true;
+    }
+</script>
+
+</body>
+</html>
